@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-11-07",
+  "updated": "2026-12-02",
   "count": 19,
   "profiles": [
     {
@@ -157,7 +157,7 @@
       "country": "CZ",
       "format": "textRegex",
       "kind": "statement",
-      "version": 2,
+      "version": 3,
       "keywords": [
         "čsob",
         "csob",
@@ -166,8 +166,8 @@
       ],
       "howTo": "Měsíční výpis z účtu nebo z kreditní karty ČSOB ve formátu PDF.",
       "file": "csob-pdf.json",
-      "bytes": 5575,
-      "sha256": "12e3cf253862489af203d32ef0c6c62b83f90e7501a2f1e7873abbcfc5ee71aa"
+      "bytes": 5599,
+      "sha256": "144f09f88f80432d36e3fc8bd17569f3cc42fac73e8fdea31de674e8d0b79df2"
     },
     {
       "id": "dkb-csv",

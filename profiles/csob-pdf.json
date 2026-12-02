@@ -2,7 +2,7 @@
   "id": "csob-pdf",
   "bank": "ČSOB",
   "label": "ČSOB — výpis v PDF",
-  "version": 2,
+  "version": 3,
   "format": "textRegex",
   "catalogue": {
     "country": "CZ",
@@ -26,7 +26,7 @@
     "dotAll": false,
     "startAt": "Přehled pohybů na účtu",
     "stopAt": "Prosíme Vás o včasné překontrolování",
-    "pattern": "^(?<datum>\\d{2}\\.\\d{2}\\.)[ ]+(?<popis>.*?)[ ]+(?<ident>\\d+)[ ]+(?<castka>-?\\d[\\d\\u00A0 ]*,\\d{2})[ ]+(?<zustatek>-?\\d[\\d\\u00A0 ]*,\\d{2})[ \\t]*\\r?\\n(?<zbytek>(?:(?![ ]*\\d{2}\\.\\d{2}\\.[ ])(?!VÝPIS Z ÚČTU)(?!Období:)(?!Účet:)(?!Název účtu:)(?!Strana:)(?!Rok/č\\. výpisu:)(?!BIC:)(?!IBAN:)(?!Typ účtu:)(?!Měna:)(?!Frekvence:)(?!Datum Označení)(?!Valuta Protiúčet)(?!Přehled pohybů)(?!Souhrnné informace)(?!Počáteční zůstatek:)(?!Konečný zůstatek:)(?!Počet kreditních)(?!Počet debetních)(?!Československá obchodní banka)(?!zapsaná v obchodním rejstříku)[^\\r\\n]*\\r?\\n?)*)"
+    "pattern": "^(?<datum>\\d{2}\\.\\d{2}\\.)[ ]+(?<popis>.*?)[ ]+(?<ident>\\d+)[ ]+(?<castka>-?\\d{1,3}(?:[\\u00A0 ]\\d{3})*,\\d{2})[ ]+(?<zustatek>-?\\d{1,3}(?:[\\u00A0 ]\\d{3})*,\\d{2})[ \\t]*\\r?\\n(?<zbytek>(?:(?![ ]*\\d{2}\\.\\d{2}\\.[ ])(?!VÝPIS Z ÚČTU)(?!Období:)(?!Účet:)(?!Název účtu:)(?!Strana:)(?!Rok/č\\. výpisu:)(?!BIC:)(?!IBAN:)(?!Typ účtu:)(?!Měna:)(?!Frekvence:)(?!Datum Označení)(?!Valuta Protiúčet)(?!Přehled pohybů)(?!Souhrnné informace)(?!Počáteční zůstatek:)(?!Konečný zůstatek:)(?!Počet kreditních)(?!Počet debetních)(?!Československá obchodní banka)(?!zapsaná v obchodním rejstříku)[^\\r\\n]*\\r?\\n?)*)"
   },
   "documentFields": {
     "rok": {
