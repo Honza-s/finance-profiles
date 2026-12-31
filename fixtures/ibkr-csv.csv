@@ -1,0 +1,40 @@
+﻿Statement,Header,Field Name,Field Value
+Statement,Data,BrokerName,Interactive Brokers Ireland Limited
+Statement,Data,BrokerAddress,
+Statement,Data,Title,Activity Statement
+Statement,Data,Period,"January 1, 2026 - March 31, 2026"
+Statement,Data,WhenGenerated,"2026-04-01, 08:00:00 EST"
+Cash Report,Header,Currency Summary,Currency,Total,Securities,Futures,
+Cash Report,Data,Starting Cash,USD,10,10,0,
+Statement of Funds,Header,Currency,Report Date,Activity Date,Description,Debit,Credit,Balance
+Statement of Funds,Data,Base Currency Summary,2026-01-01,,Opening Balance, , ,3300
+Statement of Funds,Data,Base Currency Summary,2026-01-07,2026-01-07,Electronic Fund Transfer, ,50000,53300
+Statement of Funds,Data,Base Currency Summary,2026-03-31,,Closing Balance,0,50000,53300
+Statement of Funds,Data,USD,2026-01-01,,Opening Balance, , ,10
+Statement of Funds,Data,USD,2026-01-08,2026-01-08,Traded Currency Leg from Forex Trade, ,800,810
+Statement of Funds,Data,USD,2026-01-08,2026-01-08,Buy 2 MCDONALD'S CORP ,-601, ,209
+Statement of Funds,Data,USD,2026-02-02,2026-02-02,KO(US1912161007) Cash Dividend USD 0.53 per Share (Ordinary Dividend), ,13.25,222.25
+Statement of Funds,Data,USD,2026-02-02,2026-02-02,KO(US1912161007) Cash Dividend USD 0.53 per Share - US Tax,-1.99, ,220.26
+Statement of Funds,Data,USD,2026-02-16,2026-02-16,Bond Coupon Payment (T 3 3/4 02/15/31 - United States Treasury T 3 3/4 02/15/31), ,37.5,257.76
+Statement of Funds,Data,USD,2026-02-20,2025-12-15,KO(US1912161007) Cash Dividend USD 0.51 per Share - US Tax, ,1.8,259.56
+Statement of Funds,Data,USD,2026-02-20,2025-12-15,KO(US1912161007) Cash Dividend USD 0.51 per Share - US Tax,-1.2, ,258.36
+Statement of Funds,Data,USD,2026-03-05,2026-03-04,TM(US8923313071) Cash Dividend USD 1.1 per Share (Ordinary Dividend), ,11,269.36
+Statement of Funds,Data,USD,2026-03-05,2026-03-04,TM(US8923313071) Cash Dividend USD 1.1 per Share - FEE,-0.2, ,269.16
+Statement of Funds,Data,USD,2026-03-05,2026-03-04,TM(US8923313071) Cash Dividend USD 1.1 per Share - JP Tax,-1.65, ,267.51
+Statement of Funds,Data,USD,2026-03-31,,Closing Balance,-606.04,863.55,267.51
+Statement of Funds,Data,CZK,2026-01-01,,Opening Balance, , ,500
+Statement of Funds,Data,CZK,2026-01-07,2026-01-07,Electronic Fund Transfer, ,50000,50500
+Statement of Funds,Data,CZK,2026-01-08,2026-01-08,Trading Currency Leg from Forex Trade: 800 USD.CZK,-16900.5, ,33599.5
+Statement of Funds,Data,CZK,2026-01-12,2026-01-12,"Trading Currency Leg from Forex Trade: 1,000 EUR.CZK",-24512.345678, ,9087.154322
+Statement of Funds,Data,CZK,2026-02-04,2026-02-04,CZK Credit Interest for Jan-2026, ,12.34,9099.494322
+Statement of Funds,Data,CZK,2026-03-31,,Closing Balance,-41412.845678,50012.34,9099.494322
+Statement of Funds,Data,EUR,2026-01-01,,Opening Balance, , ,100
+Statement of Funds,Data,EUR,2026-01-12,2026-01-12,Traded Currency Leg from Forex Trade, ,1000,1100
+Statement of Funds,Data,EUR,2026-01-13,2026-01-13,Buy 5 SIEMENS AG-REG ,-905.5, ,194.5
+Statement of Funds,Data,EUR,2026-01-13,2026-01-13,French Daily Trade Charge Tax SIE 5,-2.75, ,191.75
+Statement of Funds,Data,EUR,2026-03-31,,Closing Balance,-908.25,1000,191.75
+Change in Dividend Accruals,Header,Asset Category,Currency,Symbol,Date,Ex Date,Pay Date,Quantity,Tax,Fee,Gross Rate,Gross Amount,Net Amount,Code
+Change in Dividend Accruals,Data,Stocks,USD,KO,2026-01-15,2026-01-16,2026-02-02,25,1.99,0,0.53,13.25,11.26,Po
+Change in Dividend Accruals,Data,Stocks,USD,TM,2026-02-10,2026-02-11,2026-03-05,10,1.65,0.2,1.1,11,9.15,Po
+Deposits & Withdrawals,Header,Currency,Settle Date,Description,Amount,Code
+Deposits & Withdrawals,Data,CZK,2026-01-07,Electronic Fund Transfer,50000,

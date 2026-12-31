@@ -64,6 +64,13 @@ nejhorší možný výsledek:
 - **Identifikátor od banky.** Do `externalId` dávej jen to, co je opravdu
   jedinečné a stálé. Sdílená reference slije různé platby do jedné.
 
+## Výpis od brokera
+
+`"kind": "broker"` je pro výpis, kde je víc měn najednou a v něm i dividendy
+a převody měn. Appka každou měnu zapíše na jiný účet a řádky spáruje s tím,
+co už ví z Investic. Co který řádek znamená, popisuje `broker.kinds`: výraz
+nad popisem pohybu a druh. Platí první, který sedí. Vzor je `ibkr-csv`.
+
 ## Jak vyrobit `expected/<id>.json`
 
 Tvar je jednoduchý — z každého pohybu jen to, co rozhoduje o penězích:

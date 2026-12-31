@@ -1,0 +1,165 @@
+{
+  "id": "ibkr-csv",
+  "bank": "Interactive Brokers",
+  "label": "Interactive Brokers — výpis aktivity (CSV)",
+  "version": 1,
+  "format": "delimited",
+  "kind": "broker",
+  "catalogue": {
+    "country": "IE",
+    "keywords": [
+      "interactive brokers",
+      "ibkr",
+      "ib",
+      "broker",
+      "activity statement",
+      "výpis"
+    ],
+    "howTo": "Client Portal: Performance & Reports › Statements › vlastní výpis (Custom Statement) s částmi Statement of Funds, Change in Dividend Accruals a Cash Report, jazyk angličtina, formát CSV. Potřebuje Finance22 0.11.2 nebo novější.",
+    "sampleFileName": "U0000000_20260101_20260331.csv"
+  },
+  "detect": {
+    "contentContains": [
+      "Statement,Header,Field Name,Field Value",
+      "Statement,Data,BrokerName,Interactive Brokers",
+      "Statement,Data,Title,Activity Statement",
+      "Statement,Data,Period,",
+      "Statement,Data,WhenGenerated,"
+    ],
+    "contentPattern": "BrokerName,\"?Interactive Brokers"
+  },
+  "delimited": {
+    "encoding": "auto",
+    "delimiter": ",",
+    "quote": "\"",
+    "headerMustContain": [
+      "statement of funds;header",
+      "activity date",
+      "debit",
+      "credit"
+    ]
+  },
+  "rowFilters": [
+    {
+      "field": "Statement of Funds",
+      "keep": [
+        "Statement of Funds"
+      ]
+    },
+    {
+      "field": "Header",
+      "keep": [
+        "Data"
+      ]
+    },
+    {
+      "field": "Currency",
+      "drop": [
+        "Base Currency Summary"
+      ]
+    }
+  ],
+  "row": {
+    "date": {
+      "from": "Activity Date",
+      "date": "yyyy-MM-dd"
+    },
+    "bookingDate": {
+      "from": "Report Date",
+      "date": "yyyy-MM-dd"
+    },
+    "amount": {
+      "from": "Credit",
+      "number": {
+        "decimal": ".",
+        "grouping": ","
+      },
+      "fallback": {
+        "from": "Debit"
+      }
+    },
+    "balance": {
+      "from": "Balance",
+      "number": {
+        "decimal": ".",
+        "grouping": ","
+      }
+    },
+    "currency": {
+      "from": "Currency"
+    },
+    "message": {
+      "from": "Description",
+      "transforms": [
+        {
+          "op": "collapseSpaces"
+        }
+      ]
+    }
+  },
+  "broker": {
+    "accountNames": [
+      "interactive",
+      "interaktive",
+      "ibkr"
+    ],
+    "kinds": [
+      {
+        "kind": "dividendFee",
+        "pattern": "^(?<symbol>[^(]+?) ?\\((?<isin>\\w+)\\) .*Dividend.* - FEE$"
+      },
+      {
+        "kind": "dividendTax",
+        "pattern": "^(?<symbol>[^(]+?) ?\\((?<isin>\\w+)\\) (?:Cash Dividend [A-Z]{3} (?<perUnit>[\\d.,]+)|Payment in Lieu of Dividend).* - [A-Z]{2} Tax$"
+      },
+      {
+        "kind": "dividend",
+        "pattern": "^(?<symbol>[^(]+?) ?\\((?<isin>\\w+)\\) (?:Cash Dividend [A-Z]{3} (?<perUnit>[\\d.,]+)|Payment in Lieu of Dividend)"
+      },
+      {
+        "kind": "coupon",
+        "pattern": "^Bond Coupon Payment \\((?<name>.+?)(?: - .*)?\\)$"
+      },
+      {
+        "kind": "interest",
+        "pattern": "^[A-Z]{3} .*Interest for "
+      },
+      {
+        "kind": "deposit",
+        "pattern": "^(?:Electronic Fund Transfer|Cash Receipts|Disbursement)"
+      },
+      {
+        "kind": "buy",
+        "pattern": "^Buy (?<quantity>[\\d.,]+) (?<name>.+)$"
+      },
+      {
+        "kind": "sell",
+        "pattern": "^Sell -?(?<quantity>[\\d.,]+) (?<name>.+)$"
+      },
+      {
+        "kind": "fxQuote",
+        "pattern": "^Trading Currency Leg from Forex Trade: (?<quantity>-?[\\d.,]+) (?<base>[A-Z]{3})\\.(?<quote>[A-Z]{3})$"
+      },
+      {
+        "kind": "fxBase",
+        "pattern": "^Traded Currency Leg from Forex Trade$"
+      },
+      {
+        "kind": "fee",
+        "pattern": "(?i)(?:Transaction Tax|Charge Tax|\\bfees?\\b|commission)"
+      }
+    ],
+    "exDates": {
+      "section": "Change in Dividend Accruals",
+      "headerMustContain": [
+        "change in dividend accruals;header",
+        "ex date",
+        "pay date"
+      ],
+      "symbol": "Symbol",
+      "exDate": "Ex Date",
+      "payDate": "Pay Date",
+      "date": "yyyy-MM-dd"
+    }
+  }
+}

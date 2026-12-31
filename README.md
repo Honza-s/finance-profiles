@@ -47,6 +47,7 @@ profil rozhoduje o tom, jak se čtou částky, takže se nespoléhá jen na to,
 | ČSOB | avízo e-mailem | `csob-avizo` |
 | DKB | CSV (Umsatzliste) | `dkb-csv` |
 | Partners Banka | CSV | `partners-csv` |
+| Interactive Brokers | výpis aktivity CSV, anglicky (Finance22 0.11.2+) | `ibkr-csv` |
 | MONETA Money Bank | upozornění e-mailem (Přišly / Odešly peníze) | `moneta-avizo` |
 | Raiffeisenbank | kreditní karta, CSV | `rb-karta-csv` |
 | Raiffeisenbank | kreditní karta, PDF výpis | `rb-karta-pdf` |

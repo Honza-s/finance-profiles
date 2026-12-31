@@ -10,7 +10,11 @@ import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { basename, extname } from "node:path";
 
 const FORMATS = ["delimited", "fixedWidth", "xml", "textRegex", "json", "single"];
-const KINDS = ["statement", "notification"];
+const KINDS = ["statement", "notification", "broker"];
+const BROKER_KINDS = [
+  "dividend", "dividendTax", "dividendFee", "coupon", "interest",
+  "fee", "deposit", "buy", "sell", "fxQuote", "fxBase"
+];
 const TRANSFORMS = [
   "trim", "upper", "lower", "collapseSpaces",
   "regexExtract", "replace", "stripNonDigits", "take"
@@ -143,6 +147,14 @@ for (const file of profileFiles) {
       fail(where, `"catalogue.keywords" je prázdné — podle toho uživatel banku najde`);
     }
     if (!cat.howTo) fail(where, `"catalogue.howTo" neříká, kde se export v bance vezme`);
+  }
+
+  // Výpis od brokera: bez popisu druhů by appka nepoznala dividendu od vkladu.
+  if ((profile.kind === "broker") !== Boolean(profile.broker)) {
+    fail(where, `blok "broker" patří právě k "kind": "broker"`);
+  }
+  for (const rule of profile.broker?.kinds ?? []) {
+    if (!BROKER_KINDS.includes(rule.kind)) fail(where, `neznámý druh řádku "${rule.kind}" v broker.kinds`);
   }
 
   // Regulární výrazy a transformace

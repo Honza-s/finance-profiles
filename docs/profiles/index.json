@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "updated": "2026-12-02",
-  "count": 19,
+  "updated": "2026-12-31",
+  "count": 20,
   "profiles": [
     {
       "id": "csas-avizo",
@@ -187,6 +187,27 @@
       "file": "dkb-csv.json",
       "bytes": 2408,
       "sha256": "1c0d2f5ef54815fddb3f83c61877428b2054ad0dd5b46752c6757e45814585a4"
+    },
+    {
+      "id": "ibkr-csv",
+      "bank": "Interactive Brokers",
+      "label": "Interactive Brokers — výpis aktivity (CSV)",
+      "country": "IE",
+      "format": "delimited",
+      "kind": "broker",
+      "version": 1,
+      "keywords": [
+        "interactive brokers",
+        "ibkr",
+        "ib",
+        "broker",
+        "activity statement",
+        "výpis"
+      ],
+      "howTo": "Client Portal: Performance & Reports › Statements › vlastní výpis (Custom Statement) s částmi Statement of Funds, Change in Dividend Accruals a Cash Report, jazyk angličtina, formát CSV. Potřebuje Finance22 0.11.2 nebo novější.",
+      "file": "ibkr-csv.json",
+      "bytes": 4037,
+      "sha256": "a325288e5fa6d6e2c900dfaaf56fa3d39f770f70f16ec72161cc0bd0a9cf9f05"
     },
     {
       "id": "moneta-avizo",
